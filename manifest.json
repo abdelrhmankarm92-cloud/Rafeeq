@@ -1,0 +1,16 @@
+{
+  "name": "رفيق - رفيقك الإسلامي",
+  "short_name": "رفيق",
+  "description": "تطبيق إسلامي: قرآن، أذكار، مسبحة، مواقيت الصلاة، القبلة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1e293b",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
