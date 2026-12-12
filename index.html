@@ -1,139 +1,112 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#064e3b">
-  <meta name="description" content="رفيق، رفيقك اليومي للقرآن والأذكار والعبادات">
-  <title>رفيق | Rafeeq</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e293b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>رفيق - رفيقك الإسلامي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header class="header">
-    <div class="logo">
-      <span>🌙</span>
-      <div>
-        <h1>رفيق</h1>
-        <small>رفيقك إلى الخير</small>
-      </div>
-    </div>
-    <button id="themeBtn" onclick="toggleTheme()">🌗</button>
-  </header>
+<header class="app-header">
+  <h1>🕌 رفيق</h1>
+  <div class="header-actions">
+    <button id="installBtn" class="icon-btn" style="display:none" title="تثبيت التطبيق">⬇️</button>
+    <button id="themeToggle" class="icon-btn" aria-label="تبديل الوضع">🌙</button>
+  </div>
+</header>
 
-  <main>
+<main id="app">
 
-    <section id="home" class="page active">
-      <div class="welcome">
-        <h2>السلام عليكم ورحمة الله وبركاته</h2>
-        <p>أهلاً بك في رفيق، اجعل يومك عامراً بذكر الله.</p>
-        <p id="todayDate"></p>
-      </div>
-
-      <div class="card">
-        <h3>🌿 إنجازك اليوم</h3>
-        <p>عدد مرات التسبيح</p>
-        <h2 id="homeCount">0</h2>
-        <div id="homeProgress">ابدأ ذكرك اليوم</div>
-      </div>
-
-      <div class="card">
-        <h3>🕌 مواقيت الصلاة</h3>
-        <p id="locationText">لم يتم تحديد الموقع</p>
-        <div id="homePrayerGrid"></div>
-      </div>
-
-      <div class="menu-grid">
-        <button onclick="showPage('quran')">📖 القرآن الكريم</button>
-        <button onclick="showPage('azkar')">🌿 الأذكار</button>
-        <button onclick="showPage('tasbih')">📿 التسبيح</button>
-        <button onclick="showPage('prayer')">🕌 مواقيت الصلاة</button>
-        <button onclick="showPage('qibla')">🧭 اتجاه القبلة</button>
-        <button onclick="showPage('duas')">🤲 الأدعية</button>
-      </div>
-    </section>
-
-    <section id="quran" class="page">
-      <h2>📖 القرآن الكريم</h2>
-      <input id="surahSearch" type="search" placeholder="ابحث عن سورة...">
-      <div id="surahList"></div>
-    </section>
-
-    <section id="reader" class="page">
-      <button onclick="showPage('quran')">← رجوع للسور</button>
-      <h2 id="readerTitle">القرآن الكريم</h2>
-      <div class="font-controls">
-        <button onclick="changeFont(-2)">A-</button>
-        <button onclick="changeFont(2)">A+</button>
-      </div>
-      <div id="readerText"></div>
-    </section>
-
-    <section id="azkar" class="page">
-      <h2>🌿 الأذكار</h2>
-      <div id="azkarList"></div>
-    </section>
-
-    <section id="tasbih" class="page">
-      <h2>📿 المسبحة الإلكترونية</h2>
-      <div class="card tasbih-card">
-        <p id="tasbihText">سبحان الله</p>
-        <h1 id="counterNumber">0</h1>
-        <button id="countBtn">سبّح</button>
-        <p id="tasbihStatus">ابدأ التسبيح</p>
-        <div id="tasbihProgress"></div>
-        <button onclick="changeZikr()">تغيير الذكر</button>
-        <button onclick="resetCounter()">تصفير العداد</button>
-      </div>
-    </section>
-
-    <section id="prayer" class="page">
+  <!-- ===== الرئيسية ===== -->
+  <section id="home" class="page active">
+    <div class="card">
       <h2>🕌 مواقيت الصلاة</h2>
-      <p>يمكنك تحميل المواقيت حسب موقعك.</p>
-      <button onclick="loadPrayerTimes()">تحميل مواقيت الصلاة</button>
-      <div id="prayerGrid"></div>
-    </section>
-
-    <section id="qibla" class="page">
-      <h2>🧭 اتجاه القبلة</h2>
-      <p id="qiblaLocation">لم يتم تحديد الموقع</p>
-      <div class="qibla-display">
-        <div id="qiblaArrow">🧭</div>
-        <h2 id="qiblaDegree">0°</h2>
+      <div id="prayerTimes" class="times-grid">
+        <p class="hint">اضغط "تحديد الموقع" لعرض المواقيت</p>
       </div>
-      <button onclick="calculateQibla()">حساب اتجاه القبلة</button>
-    </section>
+      <button id="locateBtn" class="btn">📍 تحديد الموقع</button>
+    </div>
 
-    <section id="duas" class="page">
-      <h2>🤲 الأدعية</h2>
-      <div id="duasList"></div>
-    </section>
+    <div class="card">
+      <h2>🧭 اتجاه القبلة</h2>
+      <div class="compass">
+        <div id="needle" class="needle"></div>
+        <span class="n">N</span>
+      </div>
+      <p id="qiblaDeg" class="hint">—</p>
+    </div>
 
-    <section id="favorites" class="page">
-      <h2>⭐ المفضلة</h2>
-      <div id="favoritesList"></div>
-      <button onclick="clearFavorites()">مسح المفضلة</button>
-    </section>
+    <div class="grid-2">
+      <button class="tile" data-page="quran">📖<br>القرآن</button>
+      <button class="tile" data-page="adhkar">🤲<br>الأذكار</button>
+      <button class="tile" data-page="tasbih">📿<br>المسبحة</button>
+      <button class="tile" data-page="names">✨<br>أسماء الله</button>
+    </div>
+  </section>
 
-    <section id="settings" class="page">
-      <h2>⚙️ الإعدادات</h2>
-      <button onclick="toggleTheme()">تغيير المظهر</button>
-      <button onclick="clearAllData()">مسح البيانات المحفوظة</button>
-    </section>
+  <!-- ===== القرآن ===== -->
+  <section id="quran" class="page">
+    <button class="back-btn" data-page="home">← رجوع</button>
+    <h2>📖 القرآن الكريم</h2>
+    <div id="surahList" class="list"><p class="hint">جارٍ التحميل...</p></div>
+  </section>
 
-  </main>
+  <section id="reader" class="page">
+    <button class="back-btn" data-page="quran">← السور</button>
+    <h2 id="readerTitle"></h2>
+    <div id="readerBody" class="reader-body"></div>
+  </section>
 
-  <nav class="bottom-nav">
-    <button onclick="showPage('home')">🏠<small>الرئيسية</small></button>
-    <button onclick="showPage('quran')">📖<small>القرآن</small></button>
-    <button onclick="showPage('azkar')">🌿<small>الأذكار</small></button>
-    <button onclick="showPage('favorites')">⭐<small>المفضلة</small></button>
-    <button onclick="showPage('settings')">⚙️<small>الإعدادات</small></button>
-  </nav>
+  <!-- ===== الأذكار ===== -->
+  <section id="adhkar" class="page">
+    <button class="back-btn" data-page="home">← رجوع</button>
+    <h2>🤲 الأذكار</h2>
+    <div id="adhkarList"></div>
+  </section>
 
-  <div id="toast"></div>
+  <!-- ===== المسبحة ===== -->
+  <section id="tasbih" class="page">
+    <button class="back-btn" data-page="home">← رجوع</button>
+    <h2>📿 المسبحة الإلكترونية</h2>
+    <div class="tasbih-wrap">
+      <select id="dhikrSelect" class="select">
+        <option value="سبحان الله">سبحان الله</option>
+        <option value="الحمد لله">الحمد لله</option>
+        <option value="الله أكبر">الله أكبر</option>
+        <option value="لا إله إلا الله">لا إله إلا الله</option>
+        <option value="أستغفر الله">أستغفر الله</option>
+        <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+        <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+        <option value="اللهم صل على محمد">اللهم صل على محمد</option>
+      </select>
+      <div id="tasbihCount" class="tasbih-count">0</div>
+      <button id="tasbihBtn" class="tasbih-btn">اضغط للتسبيح</button>
+      <button id="tasbihReset" class="btn ghost">تصفير العداد</button>
+    </div>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- ===== أسماء الله ===== -->
+  <section id="names" class="page">
+    <button class="back-btn" data-page="home">← رجوع</button>
+    <h2>✨ أسماء الله الحسنى</h2>
+    <div id="namesList" class="names-grid"></div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button data-page="home" class="active">🏠<span>الرئيسية</span></button>
+  <button data-page="quran">📖<span>القرآن</span></button>
+  <button data-page="adhkar">🤲<span>الأذكار</span></button>
+  <button data-page="tasbih">📿<span>المسبحة</span></button>
+</nav>
+
+<script src="script.js"></script>
 </body>
 </html>
